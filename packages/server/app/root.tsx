@@ -10,6 +10,7 @@ import {
     ScrollRestoration,
     useLoaderData,
 } from "react-router";
+import NotFound from "./components/NotFound";
 
 export const links: LinksFunction = () => [{ rel: "stylesheet", href: styles }];
 
