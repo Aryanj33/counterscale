@@ -1,0 +1,124 @@
+# Hate Speech Detection System Configuration
+# JIIT Noida B.Tech Project
+
+# Data Configuration
+data:
+  train_size: 0.8
+  test_size: 0.2
+  random_state: 42
+  cv_folds: 5
+
+# Preprocessing Configuration
+preprocessing:
+  lowercase: true
+  remove_urls: true
+  remove_mentions: true
+  remove_hashtags: true
+  remove_special_chars: true
+  remove_numbers: false
+  remove_stopwords: true
+  lemmatize: true
+  min_token_length: 2
+  max_token_length: 50
+
+# Feature Engineering Configuration
+feature_engineering:
+  tfidf:
+    max_features: 5000
+    ngram_range: [1, 2]  # unigrams and bigrams
+    min_df: 2
+    max_df: 0.95
+    sublinear_tf: true
+
+  word2vec:
+    vector_size: 100
+    window: 5
+    min_count: 2
+    workers: 4
+    epochs: 10
+
+  char_ngrams:
+    ngram_range: [2, 4]
+    max_features: 3000
+
+# Model Configuration
+models:
+  logistic_regression:
+    max_iter: 1000
+    C: 1.0
+    penalty: 'l2'
+    solver: 'lbfgs'
+    class_weight: 'balanced'
+
+  random_forest:
+    n_estimators: 200
+    max_depth: 20
+    min_samples_split: 5
+    min_samples_leaf: 2
+    max_features: 'sqrt'
+    class_weight: 'balanced'
+    random_state: 42
+
+  svm:
+    C: 1.0
+    kernel: 'linear'
+    class_weight: 'balanced'
+    max_iter: 1000
+
+# Hyperparameter Tuning Configuration
+hyperparameter_tuning:
+  enabled: true
+  cv_folds: 3
+  n_jobs: -1
+
+  logistic_regression_grid:
+    C: [0.1, 1.0, 10.0]
+    penalty: ['l1', 'l2']
+    solver: ['liblinear', 'saga']
+
+  random_forest_grid:
+    n_estimators: [100, 200, 300]
+    max_depth: [10, 20, 30]
+    min_samples_split: [2, 5, 10]
+
+# Class Labels
+labels:
+  hate_speech: 0
+  offensive_language: 1
+  neutral: 2
+
+# Evaluation Configuration
+evaluation:
+  metrics:
+    - accuracy
+    - precision
+    - recall
+    - f1_score
+
+  confusion_matrix: true
+  classification_report: true
+  roc_curves: true
+  feature_importance: true
+
+# Streamlit App Configuration
+app:
+  title: "Hate Speech Detection System"
+  subtitle: "JIIT Noida B.Tech Project"
+  theme: "light"
+  confidence_threshold: 0.5
+  batch_processing: true
+  max_file_size: 10  # MB
+
+# Logging Configuration
+logging:
+  level: "INFO"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  file: "logs/hate_speech_detection.log"
+
+# Paths
+paths:
+  data_dir: "data"
+  models_dir: "models"
+  notebooks_dir: "notebooks"
+  logs_dir: "logs"
+  results_dir: "results"
